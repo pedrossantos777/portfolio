@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Boletins da SSP-SP e do ISP-RJ agregados em hexágonos H3 e testados para agrupamento espacial: nas duas capitais, cerca de 20% dos hexágonos concentram entre metade e dois terços das ocorrências.">
+
+<title>Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA – Pedro Santos · Dados e Políticas Públicas</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar para o conteúdo principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sítio">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Pedro Santos · Dados e Políticas Públicas</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projetos.html"> 
+<span class="menu-text">Projetos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../experiencia.html"> 
+<span class="menu-text">Experiência e publicações</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre / CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/pedrossantos777"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/pedro-santos-b84a9a145"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../cv.pdf"> <i class="bi bi-file-earmark-pdf" role="img" aria-label="CV em PDF">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#pergunta" id="toc-pergunta" class="nav-link active" data-scroll-target="#pergunta">Pergunta</a></li>
+  <li><a href="#dados" id="toc-dados" class="nav-link" data-scroll-target="#dados">Dados</a></li>
+  <li><a href="#método-são-paulo" id="toc-método-são-paulo" class="nav-link" data-scroll-target="#método-são-paulo">Método: São Paulo</a>
+  <ul class="collapse">
+  <li><a href="#geocodificação-sem-descartar-nenhum-registro" id="toc-geocodificação-sem-descartar-nenhum-registro" class="nav-link" data-scroll-target="#geocodificação-sem-descartar-nenhum-registro">1. Geocodificação sem descartar nenhum registro</a></li>
+  <li><a href="#agregação-em-hexágonos-h3-com-redistribuição-fracionada" id="toc-agregação-em-hexágonos-h3-com-redistribuição-fracionada" class="nav-link" data-scroll-target="#agregação-em-hexágonos-h3-com-redistribuição-fracionada">2. Agregação em hexágonos H3 com redistribuição fracionada</a></li>
+  <li><a href="#autocorrelação-espacial-i-de-moran-global-e-lisa" id="toc-autocorrelação-espacial-i-de-moran-global-e-lisa" class="nav-link" data-scroll-target="#autocorrelação-espacial-i-de-moran-global-e-lisa">3. Autocorrelação espacial: I de Moran global e LISA</a></li>
+  </ul></li>
+  <li><a href="#resultado-são-paulo" id="toc-resultado-são-paulo" class="nav-link" data-scroll-target="#resultado-são-paulo">Resultado: São Paulo</a></li>
+  <li><a href="#rio-de-janeiro-outra-base-outra-solução" id="toc-rio-de-janeiro-outra-base-outra-solução" class="nav-link" data-scroll-target="#rio-de-janeiro-outra-base-outra-solução">Rio de Janeiro: outra base, outra solução</a></li>
+  <li><a href="#limitações" id="toc-limitações" class="nav-link" data-scroll-target="#limitações">Limitações</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Econometria espacial</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Boletins da SSP-SP e do ISP-RJ agregados em hexágonos H3 e testados para agrupamento espacial: nas duas capitais, cerca de 20% dos hexágonos concentram entre metade e dois terços das ocorrências.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">18 de dezembro de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Código e dados:</strong> <a href="https://github.com/pedrossantos777/brazilian-crime-story">github.com/pedrossantos777/brazilian-crime-story</a> (bases geocodificadas e grades H3 na aba <em>Releases</em>)</p>
+<section id="pergunta" class="level2">
+<h2 class="anchored" data-anchor-id="pergunta">Pergunta</h2>
+<p>Os crimes registrados em São Paulo e no Rio de Janeiro se distribuem de forma aleatória no território, ou formam aglomerados estáveis? Responder isso exige antes resolver um problema prático: as duas bases chegam com cobertura espacial incompleta, e cada uma pede uma solução diferente.</p>
+</section>
+<section id="dados" class="level2">
+<h2 class="anchored" data-anchor-id="dados">Dados</h2>
+<ul>
+<li><strong>Boletins de ocorrência da SSP-SP</strong>, janeiro a agosto de 2026: 732.808 registros no estado, 296.566 deles na capital.</li>
+<li><strong>Base de casos e vítimas do ISP-RJ</strong>, abril a junho de 2026: 250.986 casos no estado, localizados apenas por uma grade oficial de células de 200 m.</li>
+<li><strong>Série mensal por delegacia do ISP-RJ</strong> com a população estimada do IBGE (SIDRA, tabela 6579), preparada para taxas por habitante (ver <code>docs/PROCESSOS.md</code>). Ela ainda não entra nos mapas.</li>
+<li><strong>CNEFE (IBGE)</strong>, via pacote <code>geobr</code>/<code>geocodebr</code>, para geocodificar endereços.</li>
+<li><strong>Limites municipais e áreas de ponderação do Censo 2022</strong> (<code>geobr</code>), usados como aproximação de bairros na capital.</li>
+</ul>
+</section>
+<section id="método-são-paulo" class="level2">
+<h2 class="anchored" data-anchor-id="método-são-paulo">Método: São Paulo</h2>
+<section id="geocodificação-sem-descartar-nenhum-registro" class="level3">
+<h3 class="anchored" data-anchor-id="geocodificação-sem-descartar-nenhum-registro">1. Geocodificação sem descartar nenhum registro</h3>
+<p>22,8% da base saiu da SSP sem coordenada utilizável, por três motivos diferentes, e cada um recebeu um tratamento próprio:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situação</th>
+<th style="text-align: right;">Registros</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coordenada válida</td>
+<td style="text-align: right;">566.028</td>
+<td>Mantida. 144 tinham o ponto decimal faltando (<code>-235286</code>) e foram corrigidas</td>
+</tr>
+<tr class="even">
+<td>Endereço sem coordenada</td>
+<td style="text-align: right;">39.740</td>
+<td>Geocodificadas com <code>geocodebr</code>, que roda localmente sobre o CNEFE: nenhum endereço sai da máquina</td>
+</tr>
+<tr class="odd">
+<td>Endereço sob sigilo legal</td>
+<td style="text-align: right;">127.040</td>
+<td>Aproximadas pelo <strong>medoide</strong> dos pontos válidos da mesma circunscrição de delegacia</td>
+</tr>
+</tbody>
+</table>
+<p>O medoide é um ponto real já observado, e não o centro do bairro, para não criar um endereço plausível que ajude a identificar a vítima. Cada registro guarda a origem (<code>fonte_geo</code>) e a precisão (<code>precisao_geo</code>) da sua coordenada, para que uma aproximação nunca seja lida como ponto exato.</p>
+<div id="fig-geo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-geo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figuras/geocodificacao_precisao.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-geo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Origem e precisão da coordenada final de cada boletim.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="agregação-em-hexágonos-h3-com-redistribuição-fracionada" class="level3">
+<h3 class="anchored" data-anchor-id="agregação-em-hexágonos-h3-com-redistribuição-fracionada">2. Agregação em hexágonos H3 com redistribuição fracionada</h3>
+<p>As ocorrências foram agregadas em grades H3 nas resoluções 4, 6, 8 e 9 (de cerca de 1.770 km² a 0,11 km² por hexágono). O problema: todos os registros sigilosos de uma circunscrição compartilham o mesmo medoide. Contados diretamente, eles criariam um pico artificial num único hexágono e zero nos vizinhos.</p>
+<p>A solução foi <strong>redistribuir fracionadamente</strong> cada ocorrência sem ponto confiável entre os hexágonos onde a mesma unidade (circunscrição, bairro ou município) já tem ocorrências bem localizadas, na proporção do padrão observado ali. O total por unidade é preservado: a soma dos hexágonos dá exatamente 732.808 nas quatro resoluções.</p>
+<div id="fig-cel" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figuras/celulares_capital_r8.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Furtos e roubos de celular por hexágono H3 (resolução 8) na capital, a partir da base de celulares subtraídos da SSP-SP.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="autocorrelação-espacial-i-de-moran-global-e-lisa" class="level3">
+<h3 class="anchored" data-anchor-id="autocorrelação-espacial-i-de-moran-global-e-lisa">3. Autocorrelação espacial: I de Moran global e LISA</h3>
+<p>Na resolução 8 (cerca de 0,74 km² por hexágono), recortada para a capital, calculei o I de Moran sobre o log das ocorrências, com matriz de contiguidade <em>Queen</em> padronizada nas linhas, e o I de Moran local (LISA) para classificar cada hexágono.</p>
+</section>
+</section>
+<section id="resultado-são-paulo" class="level2">
+<h2 class="anchored" data-anchor-id="resultado-são-paulo">Resultado: São Paulo</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicador (todas as ocorrências, capital, H3 res. 8)</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hexágonos analisados</td>
+<td style="text-align: right;">1.635</td>
+</tr>
+<tr class="even">
+<td>I de Moran global</td>
+<td style="text-align: right;"><strong>0,74</strong> (p &lt; 0,001, 9.999 permutações)</td>
+</tr>
+<tr class="odd">
+<td>Hexágonos Alto-Alto (p ≤ 0,05)</td>
+<td style="text-align: right;">323 (19,8%)</td>
+</tr>
+<tr class="even">
+<td>Hexágonos Baixo-Baixo (p ≤ 0,05)</td>
+<td style="text-align: right;">222</td>
+</tr>
+<tr class="odd">
+<td>Parcela das ocorrências nos hexágonos Alto-Alto</td>
+<td style="text-align: right;"><strong>50,0%</strong></td>
+</tr>
+</tbody>
+</table>
+<div id="fig-lisa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figuras/lisa_todas_capital_r8.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Clusters LISA para o total de ocorrências na capital.
+</figcaption>
+</figure>
+</div>
+<p>A dependência espacial é forte: um hexágono com muitas ocorrências tende a ter vizinhos com muitas ocorrências. Um quinto dos hexágonos da capital, formando um núcleo contínuo no centro que se estende para leste, mais dois aglomerados menores a sudoeste e no extremo leste, concentra metade de todos os registros. Os aglomerados Baixo-Baixo ficam no extremo sul e nas bordas norte, áreas menos densas.</p>
+<p>O padrão muda com o tipo de crime. O furto de veículo, por exemplo, forma um corredor que segue para o leste em vez de se concentrar no centro:</p>
+<div id="fig-veic" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-veic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figuras/lisa_furto_veiculo_capital_r8.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-veic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Clusters LISA para furto de veículo na capital (H3 resolução 8).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="rio-de-janeiro-outra-base-outra-solução" class="level2">
+<h2 class="anchored" data-anchor-id="rio-de-janeiro-outra-base-outra-solução">Rio de Janeiro: outra base, outra solução</h2>
+<p>No RJ o problema é o oposto do paulista. A base do ISP não traz endereço nem coordenada, só o código de uma <strong>célula de 200 m</strong>, e apenas 51.512 dos 250.986 casos (20,5%) têm essa célula preenchida. Não há como geocodificar os outros 79,5%, então a análise usa só os casos localizados e diz isso claramente.</p>
+<p>O pipeline em R reduz cada célula ao seu centroide, indexa o centroide em hexágonos H3 (resoluções 7, 8 e 9) e conta <strong>casos distintos</strong>. Um mesmo caso aparece em várias linhas quando envolve mais de um crime, e a deduplicação evita contá-lo duas vezes. Uma checagem confirma que a soma dos hexágonos bate com os 51.512 casos em todas as resoluções. A leitura do CSV também precisou de cuidado: cerca de 11 registros com aspas não escapadas faziam os leitores padrão engolirem o resto do arquivo num único campo.</p>
+<div id="fig-rj-hex" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rj-hex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figuras/rj_roubo_furto_r8.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rj-hex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Roubos e furtos por hexágono H3 (resolução 8) na cidade do Rio, abril a junho de 2026.
+</figcaption>
+</figure>
+</div>
+<p>Com a mesma especificação usada em São Paulo (log das contagens, contiguidade <em>Queen</em>, resolução 8), aplicada a roubos e furtos na capital:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicador</th>
+<th style="text-align: right;">São Paulo (todas as ocorrências)</th>
+<th style="text-align: right;">Rio de Janeiro (roubos e furtos)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Período</td>
+<td style="text-align: right;">jan–ago/2026</td>
+<td style="text-align: right;">abr–jun/2026</td>
+</tr>
+<tr class="even">
+<td>Hexágonos analisados</td>
+<td style="text-align: right;">1.635</td>
+<td style="text-align: right;">994</td>
+</tr>
+<tr class="odd">
+<td>I de Moran global</td>
+<td style="text-align: right;">0,74</td>
+<td style="text-align: right;">0,62</td>
+</tr>
+<tr class="even">
+<td>Hexágonos Alto-Alto</td>
+<td style="text-align: right;">19,8%</td>
+<td style="text-align: right;">21,1%</td>
+</tr>
+<tr class="odd">
+<td>Ocorrências nos Alto-Alto</td>
+<td style="text-align: right;">50,0%</td>
+<td style="text-align: right;">66,1%</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-rj-lisa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rj-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figuras/rj_lisa_roubo_furto_r8.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rj-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Clusters LISA de roubos e furtos na cidade do Rio.
+</figcaption>
+</figure>
+</div>
+<p>No Rio, a concentração é ainda mais forte. Um quinto dos hexágonos reúne dois terços dos roubos e furtos localizados, num corredor contínuo que vai do Centro e da Zona Sul (Copacabana, Botafogo, Ipanema) à Tijuca e à Zona Norte (Madureira, Bonsucesso). Os aglomerados Baixo-Baixo ficam na Zona Oeste.</p>
+</section>
+<section id="limitações" class="level2">
+<h2 class="anchored" data-anchor-id="limitações">Limitações</h2>
+<ul>
+<li><strong>Contagem, não taxa.</strong> Os hexágonos medem volume de boletins, sem dividir por população ou fluxo de pessoas. O centro concentra ocorrências também porque concentra circulação.</li>
+<li><strong>Registro, não crime.</strong> A base reflete o que chega à polícia, e a subnotificação varia por tipo de crime e por região.</li>
+<li><strong>Aproximações.</strong> 17,3% das coordenadas vêm do medoide da circunscrição. A redistribuição preserva os totais, mas o padrão fino dentro de cada circunscrição é estimado, não observado. Esses registros nunca devem ser plotados como pontos.</li>
+<li><strong>Unidade de área.</strong> Os resultados dependem da resolução H3 escolhida (problema da unidade de área modificável).</li>
+<li><strong>Cobertura no RJ.</strong> Só 20,5% dos casos do ISP têm localização. Se a chance de ter a célula preenchida variar por região ou tipo de crime, o mapa do Rio herda esse viés. Por isso a comparação entre as duas cidades é sobre o padrão espacial, não sobre volumes.</li>
+<li><strong>Ilhas.</strong> 82 hexágonos em SP e 36 no RJ atribuídos às capitais ficaram sem vizinhos e foram excluídos do cálculo. Em SP, a maioria vem de erro de geocodificação fora do município.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/pedrossantos777\.github\.io\/portfolio\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

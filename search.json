@@ -1,0 +1,254 @@
+[
+  {
+    "objectID": "projetos.html",
+    "href": "projetos.html",
+    "title": "Projetos",
+    "section": "",
+    "text": "Filtre pelas trilhas na lateral: ciência de dados, avaliação de políticas públicas e econometria espacial.\n\n\n\n\n\n\n\n\n\n\n\nRAIS em hexágonos H3: pipeline, censura estatística e otimização\n\n\n\nCiência de dados\n\nEconometria espacial\n\n\n\nPipeline em R (targets) que agrega a RAIS 2013–2023 numa grade H3 com censura estatística. A reescrita da censura ficou cerca de 54 vezes mais rápida e corrigiu uma dupla…\n\n\n\n18 de dez. de 2026\n\n\n\n\n\n\n\n\n\n\nReformas do BPC e judicialização: impacto causal com séries temporais bayesianas\n\n\n\nAvaliação de políticas públicas\n\n\n\nSeis marcos legais, 216 modelos BSTS (CausalImpact) e o que eles dizem, e não dizem, sobre indeferimentos e concessões do BPC/LOAS.\n\n\n\n18 de dez. de 2026\n\n\n\n\n\n\n\n\n\n\nOnde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA\n\n\n\nEconometria espacial\n\n\n\nBoletins da SSP-SP e do ISP-RJ agregados em hexágonos H3 e testados para agrupamento espacial: nas duas capitais, cerca de 20% dos hexágonos concentram entre metade e dois…\n\n\n\n18 de dez. de 2026\n\n\n\n\n\n\n\n\n\n\nQuem se elege deputado? Um modelo preditivo\n\n\n\nCiência de dados\n\n\n\nSeguidores, receita de campanha e votação histórica explicam o sucesso eleitoral?\n\n\n\n18 de dez. de 2026\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "projetos/eleicao-deputados/index.html",
+    "href": "projetos/eleicao-deputados/index.html",
+    "title": "Quem se elege deputado? Um modelo preditivo",
+    "section": "",
+    "text": "Código: github.com/pedrossantos777"
+  },
+  {
+    "objectID": "projetos/eleicao-deputados/index.html#pergunta",
+    "href": "projetos/eleicao-deputados/index.html#pergunta",
+    "title": "Quem se elege deputado? Um modelo preditivo",
+    "section": "Pergunta",
+    "text": "Pergunta\nQuais fatores preveem a eleição de um candidato a deputado federal?"
+  },
+  {
+    "objectID": "projetos/eleicao-deputados/index.html#dados",
+    "href": "projetos/eleicao-deputados/index.html#dados",
+    "title": "Quem se elege deputado? Um modelo preditivo",
+    "section": "Dados",
+    "text": "Dados\nCandidaturas, receitas e resultados do TSE (eleições de 2018 e 2022), com partido e UF."
+  },
+  {
+    "objectID": "projetos/eleicao-deputados/index.html#método",
+    "href": "projetos/eleicao-deputados/index.html#método",
+    "title": "Quem se elege deputado? Um modelo preditivo",
+    "section": "Método",
+    "text": "Método\nClassificação (ex.: regressão logística e gradient boosting), validação por eleição: treina em 2018 e testa em 2022."
+  },
+  {
+    "objectID": "projetos/eleicao-deputados/index.html#resultado",
+    "href": "projetos/eleicao-deputados/index.html#resultado",
+    "title": "Quem se elege deputado? Um modelo preditivo",
+    "section": "Resultado",
+    "text": "Resultado\n\n\n\n\n\nPlaceholder: troque pela importância das variáveis ou curva ROC."
+  },
+  {
+    "objectID": "projetos/eleicao-deputados/index.html#limitações",
+    "href": "projetos/eleicao-deputados/index.html#limitações",
+    "title": "Quem se elege deputado? Um modelo preditivo",
+    "section": "Limitações",
+    "text": "Limitações\nAssociação, não causalidade; seguidores medidos em um só momento."
+  },
+  {
+    "objectID": "projetos/judicializacao-bpc/index.html",
+    "href": "projetos/judicializacao-bpc/index.html",
+    "title": "Reformas do BPC e judicialização: impacto causal com séries temporais bayesianas",
+    "section": "",
+    "text": "Artigo: Avaliação do Impacto Causal das Reformas Administrativas na Concessão e Judicialização do BPC: Séries Temporais Estruturais Bayesianas (BSTS). Enajus, Encontro de Administração da Justiça.\nCódigo: github.com/pedrossantos777 · R com CausalImpact, tidyverse e zoo."
+  },
+  {
+    "objectID": "projetos/judicializacao-bpc/index.html#pergunta",
+    "href": "projetos/judicializacao-bpc/index.html#pergunta",
+    "title": "Reformas do BPC e judicialização: impacto causal com séries temporais bayesianas",
+    "section": "Pergunta",
+    "text": "Pergunta\nO Benefício de Prestação Continuada (BPC/LOAS) paga um salário mínimo por mês a pessoas com deficiência e a idosos de baixa renda. Nas últimas duas décadas as regras de acesso mudaram várias vezes, e uma parte grande das concessões passou a vir da Justiça, não do INSS.\nA pergunta do trabalho: cada marco legal mudou o número de pedidos negados, de benefícios concedidos pelo INSS e de benefícios concedidos por via judicial? E, se mudou, em quanto em relação ao que teria acontecido sem a mudança?"
+  },
+  {
+    "objectID": "projetos/judicializacao-bpc/index.html#dados",
+    "href": "projetos/judicializacao-bpc/index.html#dados",
+    "title": "Reformas do BPC e judicialização: impacto causal com séries temporais bayesianas",
+    "section": "Dados",
+    "text": "Dados\n\nSérie mensal por UF, de nov/2004 a nov/2025, separada por espécie de benefício: B87 (pessoa com deficiência) e B88 (pessoa idosa).\nFonte: dados abertos do INSS, consolidados em uma base de séries temporais com motivos de indeferimento, concessões administrativas e judiciais, e valores. \nTrês UFs com perfis diferentes: São Paulo (maior volume), Mato Grosso do Sul e Roraima (menor volume).\nSeis indicadores: indeferimentos, concessões administrativas (quantidade e valor), concessões judiciais (quantidade e valor) e valor requerido.\n\n\nMarcos legais avaliados\n\n\n\n\n\n\n\n\nMarco\nData de corte\nO que mudou\n\n\n\n\nDecreto nº 6.214\nset/2007\nNovo regulamento do BPC\n\n\nLei nº 13.146 (Lei Brasileira de Inclusão)\njul/2015\nNovo conceito de deficiência\n\n\nDecreto nº 8.805 + Portaria 2\njul/2016\nInscrição no CadÚnico passa a ser exigida\n\n\nINSS Digital\nnov/2019\nPedido e análise passam a ser digitais\n\n\nLei nº 13.982\nabr/2020\nMudanças no critério de renda, no início da pandemia\n\n\nLei nº 15.077\ndez/2024\nNovas regras de concessão e revisão"
+  },
+  {
+    "objectID": "projetos/judicializacao-bpc/index.html#método",
+    "href": "projetos/judicializacao-bpc/index.html#método",
+    "title": "Reformas do BPC e judicialização: impacto causal com séries temporais bayesianas",
+    "section": "Método",
+    "text": "Método\nPara cada combinação de indicador × espécie × UF × marco, ajustei um modelo de séries temporais estruturais bayesianas (BSTS) com o pacote CausalImpact. Ao todo são 216 modelos (6 indicadores × 2 espécies × 3 UFs × 6 marcos).\n\nO modelo aprende a dinâmica da série antes do marco (modelo de nível local, sem covariáveis).\nProjeta essa dinâmica para depois do marco. Essa projeção é o contrafactual: o que se esperaria sem a mudança.\nO efeito é a diferença entre o observado e o contrafactual, com intervalo de credibilidade de 95% e a probabilidade posterior de haver efeito.\n\nUm pipeline em R percorre UFs e marcos, salva o gráfico e o resumo de cada modelo e junta tudo em um relatório em LaTeX."
+  },
+  {
+    "objectID": "projetos/judicializacao-bpc/index.html#resultados",
+    "href": "projetos/judicializacao-bpc/index.html#resultados",
+    "title": "Reformas do BPC e judicialização: impacto causal com séries temporais bayesianas",
+    "section": "Resultados",
+    "text": "Resultados\n\nLei nº 15.077/2024: o teste mais limpo\nO marco de 2024 tem janela curta (dez/2024 a nov/2025), então quase não se mistura com outras mudanças. É o resultado que mais se aproxima de um efeito isolado.\nEfeito relativo médio no período pós-marco. Negrito indica probabilidade posterior de efeito acima de 95%.\n\n\n\n\n\n\n\n\n\n\nIndicador\nEspécie\nSP\nMS\nRR\n\n\n\n\nIndeferimentos\nB87 (deficiência)\n−6%\n0%\n−11%\n\n\nIndeferimentos\nB88 (idoso)\n−29%\n−9%\n+16%\n\n\nConcessões administrativas\nB87 (deficiência)\n−21%\n+54%\n+123%\n\n\nConcessões administrativas\nB88 (idoso)\n−35%\n−24%\n−40%\n\n\nConcessões judiciais\nB87 (deficiência)\n+16%\n+17%\n+9%\n\n\nConcessões judiciais\nB88 (idoso)\n−4%\n+8%\n‡\n\n\n\n‡ Em Roraima a série de concessões judiciais para idosos tem cerca de 17 casos por mês, e o efeito relativo estimado (+1.252%) é instável. Ele fica fora da leitura.\nO que se lê na tabela:\n\nConcessões administrativas para idosos caíram nas três UFs, entre 24% e 40% abaixo do contrafactual.\nConcessões judiciais para pessoas com deficiência subiram em SP e MS, cerca de 16% acima do esperado. Em SP isso equivale a cerca de 200 benefícios judiciais a mais por mês, ou 2,2 mil no acumulado do período.\nOs indeferimentos não mudaram de forma clara, exceto para idosos em SP.\n\n\n\n\n\n\n\nAvisoAtenção ao fim da série\n\n\n\nNo gráfico abaixo, as concessões administrativas caem para perto de zero nos últimos meses de 2025. Isso pode ser atraso no registro dos dados mais recentes, e não efeito da lei. Se for atraso, parte da queda estimada para 2024 é artefato. \n\n\n\n\n\n\n\n\nFigura 1: Concessões administrativas, B88 (idoso), São Paulo, marco de dez/2024. Em cima: série observada (preto) e contrafactual (azul). No meio: efeito mês a mês. Embaixo: efeito acumulado.\n\n\n\n\n\n\n\n\n\nFigura 2: Concessões judiciais, B87 (deficiência), São Paulo, marco de dez/2024.\n\n\n\n\n\nMarcos de 2007 a 2020: efeitos grandes, mas difíceis de atribuir\nNos cinco marcos anteriores, a maioria dos 180 modelos aponta efeito positivo com probabilidade acima de 99%. Indeferimentos B87, por exemplo, ficam de 43% a 238% acima do contrafactual, conforme a UF e o marco.\nEsses números não devem ser lidos como o efeito de cada lei. A janela pós-marco vai até 2025 (até 18 anos), e nela cabem todos os marcos seguintes, a pandemia e o salto das concessões judiciais em 2024. O gráfico abaixo mostra o problema: o efeito acumulado da Lei Brasileira de Inclusão (2015) sobre as concessões judiciais fica negativo até 2023 e só vira positivo com o salto de 2024. O “+27%” estimado vem quase todo de um período nove anos depois da lei.\n\n\n\n\n\n\nFigura 3: Concessões judiciais, B87 (deficiência), São Paulo, marco de jul/2015. O efeito acumulado positivo vem do salto de 2024, não dos anos logo após a lei.\n\n\n\nO que dá para afirmar: a partir de 2023/2024 as concessões judiciais do BPC para pessoas com deficiência em SP sobem muito acima da tendência histórica, e esse movimento domina qualquer comparação de longo prazo."
+  },
+  {
+    "objectID": "projetos/judicializacao-bpc/index.html#limitações",
+    "href": "projetos/judicializacao-bpc/index.html#limitações",
+    "title": "Reformas do BPC e judicialização: impacto causal com séries temporais bayesianas",
+    "section": "Limitações",
+    "text": "Limitações\n\nModelo univariado. O contrafactual vem só da própria série, sem séries de controle (outras UFs ou benefícios não afetados). Qualquer choque no pós-período entra como “efeito” do marco.\nJanelas longas e sobrepostas. Os marcos de 2007 a 2020 compartilham boa parte do pós-período, então seus efeitos não se separam.\nValores monetários. Os indicadores de valor mostram efeitos acima de 1.000% em MS e RR, o que sugere série nominal sem correção pela inflação ou mudança de registro no início da série. Por isso eles ficam fora das conclusões. \nTrês UFs. Os resultados valem para SP, MS e RR e não devem ser generalizados para o país.\n\nPróximos passos: usar UFs ou espécies não afetadas como covariáveis, limitar a janela pós-marco a 12 ou 24 meses e deflacionar as séries de valor."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Pedro Santos",
+    "section": "",
+    "text": "Cientista de dados e analista de políticas públicas. Atuo principalmente com microdados públicos e aplicações em econometria espacial e economia urbana.\nHoje sou assistente de pesquisa no Ipea, em Brasília, onde monto pipelines reprodutíveis com microdados da RAIS em R (targets), geolocalizo os dados em grades H3 e publico mapas interativos na web."
+  },
+  {
+    "objectID": "about.html#formação",
+    "href": "about.html#formação",
+    "title": "Pedro Santos",
+    "section": "Formação",
+    "text": "Formação\n\nCiência de Dados, IESB (2025 – em andamento)\nCiência Política, Universidade de Brasília (UnB)"
+  },
+  {
+    "objectID": "about.html#ferramentas-e-métodos",
+    "href": "about.html#ferramentas-e-métodos",
+    "title": "Pedro Santos",
+    "section": "Ferramentas e métodos",
+    "text": "Ferramentas e métodos\n\nLinguagens e ferramentas: R (tidyverse, sf, h3jsr), Python, SQL, BigQuery, Quarto, LaTeX, Git e GitHub\nEconometria espacial: I de Moran global e local (LISA), grades H3\nInferência causal: diferenças em diferenças, séries temporais estruturais bayesianas (BSTS)\nModelagem: regressão e classificação, clusterização, séries temporais"
+  },
+  {
+    "objectID": "about.html#idiomas",
+    "href": "about.html#idiomas",
+    "title": "Pedro Santos",
+    "section": "Idiomas",
+    "text": "Idiomas\nInglês avançado · Espanhol intermediário · Francês básico\nVer experiência e publicações"
+  },
+  {
+    "objectID": "experiencia.html",
+    "href": "experiencia.html",
+    "title": "Experiência e publicações",
+    "section": "",
+    "text": "2026 – atual\n\nPipeline de microdados da RAIS em R com targets, da limpeza à geolocalização.\nMapas interativos com microdados da RAIS na web, em HTML e R (mapgl). Veja o projeto RAIS em hexágonos H3.\nAlgoritmo que deixou o processamento dos dados mais de 30 vezes mais rápido.\nClusters espaciais com I de Moran global e local.\nCruzamento de microdados de mercado de trabalho da RAIS, do IBGE e do IpeaData-lab.\nManipulação de microdados sensíveis e aplicação de métodos amostrais e estatísticos.\nProdução de working papers, textos para discussão e artigos científicos.\n\n\n\n\n2026\n\nRegressão logística para prever resultados de eleições e análise de cluster para identificar perfis.\nProcessamento de microdados amostrais em R e mapas interativos em Shiny que facilitaram a leitura de mais de 70 variáveis de pesquisa.\nElaboração de questionários, acompanhamento de pesquisas quantitativas e de grupos focais.\nTextos técnicos, materiais informativos e apresentações de resultados.\n\n\n\n\n2024 – 2025\n\nColeta e produção de dados sobre bioeconomia e cadeias produtivas na Amazônia.\nTextos técnicos e relatórios com os resultados das coletas.\nParticipação em seminários e palestras sobre bioeconomia e meio ambiente.\n\n\n\n\n2022 – 2023\n\nLeitura e acompanhamento do DODF e das votações em plenário."
+  },
+  {
+    "objectID": "experiencia.html#experiência",
+    "href": "experiencia.html#experiência",
+    "title": "Experiência e publicações",
+    "section": "",
+    "text": "2026 – atual\n\nPipeline de microdados da RAIS em R com targets, da limpeza à geolocalização.\nMapas interativos com microdados da RAIS na web, em HTML e R (mapgl). Veja o projeto RAIS em hexágonos H3.\nAlgoritmo que deixou o processamento dos dados mais de 30 vezes mais rápido.\nClusters espaciais com I de Moran global e local.\nCruzamento de microdados de mercado de trabalho da RAIS, do IBGE e do IpeaData-lab.\nManipulação de microdados sensíveis e aplicação de métodos amostrais e estatísticos.\nProdução de working papers, textos para discussão e artigos científicos.\n\n\n\n\n2026\n\nRegressão logística para prever resultados de eleições e análise de cluster para identificar perfis.\nProcessamento de microdados amostrais em R e mapas interativos em Shiny que facilitaram a leitura de mais de 70 variáveis de pesquisa.\nElaboração de questionários, acompanhamento de pesquisas quantitativas e de grupos focais.\nTextos técnicos, materiais informativos e apresentações de resultados.\n\n\n\n\n2024 – 2025\n\nColeta e produção de dados sobre bioeconomia e cadeias produtivas na Amazônia.\nTextos técnicos e relatórios com os resultados das coletas.\nParticipação em seminários e palestras sobre bioeconomia e meio ambiente.\n\n\n\n\n2022 – 2023\n\nLeitura e acompanhamento do DODF e das votações em plenário."
+  },
+  {
+    "objectID": "experiencia.html#publicações",
+    "href": "experiencia.html#publicações",
+    "title": "Experiência e publicações",
+    "section": "Publicações",
+    "text": "Publicações\nAvaliação do impacto causal das reformas administrativas na concessão e judicialização do BPC: séries temporais estruturais bayesianas (BSTS). Enajus – Encontro de Administração da Justiça.  Veja o projeto Por que o BPC vai parar na Justiça?."
+  },
+  {
+    "objectID": "experiencia.html#projetos-de-código-aberto",
+    "href": "experiencia.html#projetos-de-código-aberto",
+    "title": "Experiência e publicações",
+    "section": "Projetos de código aberto",
+    "text": "Projetos de código aberto\n\nOnde o crime se concentra em São Paulo: ocorrências criminais geocodificadas e redistribuídas em grades H3, com LISA e mapas interativos (código).\nRAIS em hexágonos H3: pipeline da RAIS 2013–2023 numa grade H3, com censura estatística cerca de 54 vezes mais rápida."
+  },
+  {
+    "objectID": "projetos/mapa-rais-h3/index.html",
+    "href": "projetos/mapa-rais-h3/index.html",
+    "title": "RAIS em hexágonos H3: pipeline, censura estatística e otimização",
+    "section": "",
+    "text": "Projeto desenvolvido no Ipea. O mapa interativo que usa estes dados ainda não é público; esta página mostra o pipeline e os benchmarks."
+  },
+  {
+    "objectID": "projetos/mapa-rais-h3/index.html#pergunta",
+    "href": "projetos/mapa-rais-h3/index.html#pergunta",
+    "title": "RAIS em hexágonos H3: pipeline, censura estatística e otimização",
+    "section": "Pergunta",
+    "text": "Pergunta\nOnde estão as firmas e os empregos formais do Brasil, em escala mais fina que o município, e como mostrar isso ao público sem expor informação sigilosa de empresas individuais?\nA RAIS é identificada por estabelecimento. Agregar por município esconde quase toda a geografia interna das cidades; agregar em células pequenas revela muito, mas pode identificar uma empresa sozinha numa célula. O pipeline resolve as duas coisas ao mesmo tempo: uma grade hexagonal H3 com várias resoluções e uma regra de censura que só publica células com número mínimo de firmas."
+  },
+  {
+    "objectID": "projetos/mapa-rais-h3/index.html#dados",
+    "href": "projetos/mapa-rais-h3/index.html#dados",
+    "title": "RAIS em hexágonos H3: pipeline, censura estatística e otimização",
+    "section": "Dados",
+    "text": "Dados\n\nRAIS (Relação Anual de Informações Sociais), 2013 a 2023, estabelecimentos geolocalizados e agregados em hexágonos H3. Variáveis publicadas: número de firmas, vínculos ativos, renda e vínculos por grande grupo de atividade (CNAE).\nMalhas do IBGE para municípios e UFs.\nOs dados de estabelecimentos são de acesso restrito; só saem do pipeline já censurados."
+  },
+  {
+    "objectID": "projetos/mapa-rais-h3/index.html#método",
+    "href": "projetos/mapa-rais-h3/index.html#método",
+    "title": "RAIS em hexágonos H3: pipeline, censura estatística e otimização",
+    "section": "Método",
+    "text": "Método\n\n1. Pipeline reprodutível com targets\nO pipeline em R (_targets.R) gera três famílias de arquivos, cada uma num alvo próprio, de modo que só é refeito o que mudou:\n\n\n\n\n\n\n\n\nArquivo\nO que guarda\nMuda quando\n\n\n\n\ngeometria.pmtiles\na forma dos hexágonos, uma camada por resolução (3, 5, 7 e 9)\nsó se mudar a granularidade do zoom\n\n\nuf_lookup.parquet\nqual UF contém cada hexágono\nnunca (gerado uma vez)\n\n\nhex_rXX.parquet\natributos de cada hexágono, todos os anos numa coluna year\na cada nova RAIS ou nova variável\n\n\n\nA ideia central é separar a forma dos números. Um hexágono não muda de lugar de um ano para outro, então a geometria é gerada uma vez só. Os atributos ficam num parquet por resolução, e trocar de ano numa consulta vira um WHERE year = ....\nSão quatro resoluções (3, 5, 7 e 9): de células grandes, para o país inteiro, até células de poucos quarteirões dentro das cidades.\n\n\n2. Censura estatística\nA regra nasceu de um teste anterior com escolas do Censo Escolar (INEP): células H3 com menos de duas escolas eram agregadas a uma resolução mais grossa (código em legado/escolas_por_h3.R). Na RAIS a ideia virou uma barreira mínima de firmas com redistribuição para o vizinho.\n\n\n\nRegra de censura por célula.\n\n\nUma célula só é publicada se atinge a barreira mínima de firmas. Quando não atinge, seus valores são somados ao vizinho imediato (anel 1) com mais empregos, desde que esse vizinho atinja a barreira. Se nenhum vizinho serve, a célula é descartada. Assim o total preservado continua alto (no teste do Rio de Janeiro em 2023, resolução 9, cerca de 98,7% das firmas) sem expor estabelecimentos isolados."
+  },
+  {
+    "objectID": "projetos/mapa-rais-h3/index.html#resultado-censura-54-vezes-mais-rápida",
+    "href": "projetos/mapa-rais-h3/index.html#resultado-censura-54-vezes-mais-rápida",
+    "title": "RAIS em hexágonos H3: pipeline, censura estatística e otimização",
+    "section": "Resultado: censura 54 vezes mais rápida",
+    "text": "Resultado: censura 54 vezes mais rápida\nA primeira versão da censura percorria, para cada célula abaixo da barreira, a tabela inteira em busca dos vizinhos, em paralelo com furrr. A versão nova resolve tudo com dois joins (valores por hexágono e lista de arestas centro → vizinho), com custo proporcional ao número de arestas e sem paralelismo.\n\n\n\nTempo médio da censura por resolução, dados de teste do RJ, 2023 (5 repetições). Fonte: dados/otimizacao/comparacao_censura.csv.\n\n\nSomando todas as resoluções e os dois anos testados (2013 e 2023), a censura caiu de 215 s para 4 s, um ganho de cerca de 54 vezes. Na execução completa do teste, a censura respondia por 95% do tempo do pipeline. \nA reescrita também corrigiu um erro de contagem. Hexágonos grandes que cruzam limites de município apareciam uma vez por município, e a junção com os vizinhos multiplicava essas linhas. Nas resoluções mais grossas a versão original contava muito mais firmas do que existiam:\n\n\n\nFirmas a mais na versão original em relação à vetorizada, RJ, 2023. O erro some a partir da resolução 6.\n\n\nNas resoluções mais finas (7 a 9) as duas versões dão o mesmo total, o que serviu de validação da versão nova."
+  },
+  {
+    "objectID": "projetos/mapa-rais-h3/index.html#o-que-este-projeto-mostra",
+    "href": "projetos/mapa-rais-h3/index.html#o-que-este-projeto-mostra",
+    "title": "RAIS em hexágonos H3: pipeline, censura estatística e otimização",
+    "section": "O que este projeto mostra",
+    "text": "O que este projeto mostra\n\nEngenharia de dados em R com targets, arrow, h3jsr e sf.\nProteção de dados sigilosos com regra de censura espacial.\nOtimização com medição: benchmark, comparação contra a versão antiga e checagem dos totais.\nSaídas leves em Parquet e PMTiles, prontas para visualização web."
+  },
+  {
+    "objectID": "projetos/mapa-rais-h3/index.html#limitações",
+    "href": "projetos/mapa-rais-h3/index.html#limitações",
+    "title": "RAIS em hexágonos H3: pipeline, censura estatística e otimização",
+    "section": "Limitações",
+    "text": "Limitações\n\nA escolha da resolução muda o retrato (problema da unidade de área modificável). O pipeline contorna isso gerando várias resoluções, mas não elimina o problema.\nCélulas censuradas e somadas ao vizinho deslocam um pouco a localização dos empregos. Por isso a soma dos hexágonos de uma área pode diferir dos totais oficiais.\nA geolocalização dos estabelecimentos depende da qualidade do endereço na RAIS; células sem endereço válido ficam de fora.\nOs números de desempenho vêm de um recorte de teste do RJ, não do Brasil inteiro."
+  },
+  {
+    "objectID": "projetos/crimes-sp/index.html",
+    "href": "projetos/crimes-sp/index.html",
+    "title": "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA",
+    "section": "",
+    "text": "Código e dados: github.com/pedrossantos777/brazilian-crime-story (bases geocodificadas e grades H3 na aba Releases)"
+  },
+  {
+    "objectID": "projetos/crimes-sp/index.html#pergunta",
+    "href": "projetos/crimes-sp/index.html#pergunta",
+    "title": "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA",
+    "section": "Pergunta",
+    "text": "Pergunta\nOs crimes registrados em São Paulo e no Rio de Janeiro se distribuem de forma aleatória no território, ou formam aglomerados estáveis? Responder isso exige antes resolver um problema prático: as duas bases chegam com cobertura espacial incompleta, e cada uma pede uma solução diferente."
+  },
+  {
+    "objectID": "projetos/crimes-sp/index.html#dados",
+    "href": "projetos/crimes-sp/index.html#dados",
+    "title": "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA",
+    "section": "Dados",
+    "text": "Dados\n\nBoletins de ocorrência da SSP-SP, janeiro a agosto de 2026: 732.808 registros no estado, 296.566 deles na capital.\nBase de casos e vítimas do ISP-RJ, abril a junho de 2026: 250.986 casos no estado, localizados apenas por uma grade oficial de células de 200 m.\nSérie mensal por delegacia do ISP-RJ com a população estimada do IBGE (SIDRA, tabela 6579), preparada para taxas por habitante (ver docs/PROCESSOS.md). Ela ainda não entra nos mapas.\nCNEFE (IBGE), via pacote geobr/geocodebr, para geocodificar endereços.\nLimites municipais e áreas de ponderação do Censo 2022 (geobr), usados como aproximação de bairros na capital."
+  },
+  {
+    "objectID": "projetos/crimes-sp/index.html#método-são-paulo",
+    "href": "projetos/crimes-sp/index.html#método-são-paulo",
+    "title": "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA",
+    "section": "Método: São Paulo",
+    "text": "Método: São Paulo\n\n1. Geocodificação sem descartar nenhum registro\n22,8% da base saiu da SSP sem coordenada utilizável, por três motivos diferentes, e cada um recebeu um tratamento próprio:\n\n\n\n\n\n\n\n\nSituação\nRegistros\nTratamento\n\n\n\n\nCoordenada válida\n566.028\nMantida. 144 tinham o ponto decimal faltando (-235286) e foram corrigidas\n\n\nEndereço sem coordenada\n39.740\nGeocodificadas com geocodebr, que roda localmente sobre o CNEFE: nenhum endereço sai da máquina\n\n\nEndereço sob sigilo legal\n127.040\nAproximadas pelo medoide dos pontos válidos da mesma circunscrição de delegacia\n\n\n\nO medoide é um ponto real já observado, e não o centro do bairro, para não criar um endereço plausível que ajude a identificar a vítima. Cada registro guarda a origem (fonte_geo) e a precisão (precisao_geo) da sua coordenada, para que uma aproximação nunca seja lida como ponto exato.\n\n\n\n\n\n\nFigura 1: Origem e precisão da coordenada final de cada boletim.\n\n\n\n\n\n2. Agregação em hexágonos H3 com redistribuição fracionada\nAs ocorrências foram agregadas em grades H3 nas resoluções 4, 6, 8 e 9 (de cerca de 1.770 km² a 0,11 km² por hexágono). O problema: todos os registros sigilosos de uma circunscrição compartilham o mesmo medoide. Contados diretamente, eles criariam um pico artificial num único hexágono e zero nos vizinhos.\nA solução foi redistribuir fracionadamente cada ocorrência sem ponto confiável entre os hexágonos onde a mesma unidade (circunscrição, bairro ou município) já tem ocorrências bem localizadas, na proporção do padrão observado ali. O total por unidade é preservado: a soma dos hexágonos dá exatamente 732.808 nas quatro resoluções.\n\n\n\n\n\n\nFigura 2: Furtos e roubos de celular por hexágono H3 (resolução 8) na capital, a partir da base de celulares subtraídos da SSP-SP.\n\n\n\n\n\n3. Autocorrelação espacial: I de Moran global e LISA\nNa resolução 8 (cerca de 0,74 km² por hexágono), recortada para a capital, calculei o I de Moran sobre o log das ocorrências, com matriz de contiguidade Queen padronizada nas linhas, e o I de Moran local (LISA) para classificar cada hexágono."
+  },
+  {
+    "objectID": "projetos/crimes-sp/index.html#resultado-são-paulo",
+    "href": "projetos/crimes-sp/index.html#resultado-são-paulo",
+    "title": "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA",
+    "section": "Resultado: São Paulo",
+    "text": "Resultado: São Paulo\n\n\n\nIndicador (todas as ocorrências, capital, H3 res. 8)\nValor\n\n\n\n\nHexágonos analisados\n1.635\n\n\nI de Moran global\n0,74 (p &lt; 0,001, 9.999 permutações)\n\n\nHexágonos Alto-Alto (p ≤ 0,05)\n323 (19,8%)\n\n\nHexágonos Baixo-Baixo (p ≤ 0,05)\n222\n\n\nParcela das ocorrências nos hexágonos Alto-Alto\n50,0%\n\n\n\n\n\n\n\n\n\nFigura 3: Clusters LISA para o total de ocorrências na capital.\n\n\n\nA dependência espacial é forte: um hexágono com muitas ocorrências tende a ter vizinhos com muitas ocorrências. Um quinto dos hexágonos da capital, formando um núcleo contínuo no centro que se estende para leste, mais dois aglomerados menores a sudoeste e no extremo leste, concentra metade de todos os registros. Os aglomerados Baixo-Baixo ficam no extremo sul e nas bordas norte, áreas menos densas.\nO padrão muda com o tipo de crime. O furto de veículo, por exemplo, forma um corredor que segue para o leste em vez de se concentrar no centro:\n\n\n\n\n\n\nFigura 4: Clusters LISA para furto de veículo na capital (H3 resolução 8)."
+  },
+  {
+    "objectID": "projetos/crimes-sp/index.html#rio-de-janeiro-outra-base-outra-solução",
+    "href": "projetos/crimes-sp/index.html#rio-de-janeiro-outra-base-outra-solução",
+    "title": "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA",
+    "section": "Rio de Janeiro: outra base, outra solução",
+    "text": "Rio de Janeiro: outra base, outra solução\nNo RJ o problema é o oposto do paulista. A base do ISP não traz endereço nem coordenada, só o código de uma célula de 200 m, e apenas 51.512 dos 250.986 casos (20,5%) têm essa célula preenchida. Não há como geocodificar os outros 79,5%, então a análise usa só os casos localizados e diz isso claramente.\nO pipeline em R reduz cada célula ao seu centroide, indexa o centroide em hexágonos H3 (resoluções 7, 8 e 9) e conta casos distintos. Um mesmo caso aparece em várias linhas quando envolve mais de um crime, e a deduplicação evita contá-lo duas vezes. Uma checagem confirma que a soma dos hexágonos bate com os 51.512 casos em todas as resoluções. A leitura do CSV também precisou de cuidado: cerca de 11 registros com aspas não escapadas faziam os leitores padrão engolirem o resto do arquivo num único campo.\n\n\n\n\n\n\nFigura 5: Roubos e furtos por hexágono H3 (resolução 8) na cidade do Rio, abril a junho de 2026.\n\n\n\nCom a mesma especificação usada em São Paulo (log das contagens, contiguidade Queen, resolução 8), aplicada a roubos e furtos na capital:\n\n\n\n\n\n\n\n\nIndicador\nSão Paulo (todas as ocorrências)\nRio de Janeiro (roubos e furtos)\n\n\n\n\nPeríodo\njan–ago/2026\nabr–jun/2026\n\n\nHexágonos analisados\n1.635\n994\n\n\nI de Moran global\n0,74\n0,62\n\n\nHexágonos Alto-Alto\n19,8%\n21,1%\n\n\nOcorrências nos Alto-Alto\n50,0%\n66,1%\n\n\n\n\n\n\n\n\n\nFigura 6: Clusters LISA de roubos e furtos na cidade do Rio.\n\n\n\nNo Rio, a concentração é ainda mais forte. Um quinto dos hexágonos reúne dois terços dos roubos e furtos localizados, num corredor contínuo que vai do Centro e da Zona Sul (Copacabana, Botafogo, Ipanema) à Tijuca e à Zona Norte (Madureira, Bonsucesso). Os aglomerados Baixo-Baixo ficam na Zona Oeste."
+  },
+  {
+    "objectID": "projetos/crimes-sp/index.html#limitações",
+    "href": "projetos/crimes-sp/index.html#limitações",
+    "title": "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA",
+    "section": "Limitações",
+    "text": "Limitações\n\nContagem, não taxa. Os hexágonos medem volume de boletins, sem dividir por população ou fluxo de pessoas. O centro concentra ocorrências também porque concentra circulação.\nRegistro, não crime. A base reflete o que chega à polícia, e a subnotificação varia por tipo de crime e por região.\nAproximações. 17,3% das coordenadas vêm do medoide da circunscrição. A redistribuição preserva os totais, mas o padrão fino dentro de cada circunscrição é estimado, não observado. Esses registros nunca devem ser plotados como pontos.\nUnidade de área. Os resultados dependem da resolução H3 escolhida (problema da unidade de área modificável).\nCobertura no RJ. Só 20,5% dos casos do ISP têm localização. Se a chance de ter a célula preenchida variar por região ou tipo de crime, o mapa do Rio herda esse viés. Por isso a comparação entre as duas cidades é sobre o padrão espacial, não sobre volumes.\nIlhas. 82 hexágonos em SP e 36 no RJ atribuídos às capitais ficaram sem vizinhos e foram excluídos do cálculo. Em SP, a maioria vem de erro de geocodificação fora do município."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Pedro Santos",
+    "section": "",
+    "text": "Cientista de dados e pesquisa. Trabalho com ciência de dados, avaliação de políticas públicas e econometria espacial, principalmente em R.\n\nCiência de dados: modelos preditivos com dados eleitorais e de pesquisa.\nAvaliação de políticas públicas: desenho, indicadores e análise de impacto.\nEconometria espacial: grades H3, agregação e dependência espacial.\n\nVer projetos Sobre / CV"
+  }
+]
