@@ -1,0 +1,123 @@
+---
+title: "RAIS em hexágonos H3: pipeline, censura estatística e otimização"
+description: "Pipeline em R (targets) que agrega a RAIS 2013–2023 numa grade H3 com censura estatística. A reescrita da censura ficou cerca de 54 vezes mais rápida e corrigiu uma dupla contagem."
+date: 2026-12-18
+categories: [Ciência de dados, Econometria espacial]
+image: tempo-censura.png
+---
+
+<!--
+PRIMEIRA VERSÃO. Itens marcados com [SUPOSIÇÃO] precisam ser conferidos
+antes de publicar. Apague este comentário depois da revisão.
+-->
+
+*Projeto desenvolvido no Ipea. O mapa interativo que usa estes dados ainda não é público; esta página mostra o pipeline e os benchmarks.*
+<!-- [SUPOSIÇÃO] tirei o link do repositório rais-interactive.github.io porque ele contém o mapa (index.html). Recoloque se o repo puder ser citado. -->
+
+## Pergunta
+
+Onde estão as firmas e os empregos formais do Brasil, em escala mais fina
+que o município, e como mostrar isso ao público sem expor informação
+sigilosa de empresas individuais?
+
+A RAIS é identificada por estabelecimento. Agregar por município esconde
+quase toda a geografia interna das cidades; agregar em células pequenas
+revela muito, mas pode identificar uma empresa sozinha numa célula. O
+pipeline resolve as duas coisas ao mesmo tempo: uma grade hexagonal H3 com
+várias resoluções e uma regra de censura que só publica células com
+número mínimo de firmas.
+
+## Dados
+
+- **RAIS** (Relação Anual de Informações Sociais), 2013 a 2023,
+  estabelecimentos geolocalizados e agregados em hexágonos H3.
+  Variáveis publicadas: número de firmas, vínculos ativos, renda e
+  vínculos por grande grupo de atividade (CNAE).
+- **Malhas do IBGE** para municípios e UFs.
+- Os dados de estabelecimentos são de acesso restrito; só saem do pipeline já censurados.
+
+## Método
+
+### 1. Pipeline reprodutível com `targets`
+
+O pipeline em R (`_targets.R`) gera três famílias de arquivos, cada uma
+num alvo próprio, de modo que só é refeito o que mudou:
+
+| Arquivo | O que guarda | Muda quando |
+|---|---|---|
+| `geometria.pmtiles` | a forma dos hexágonos, uma camada por resolução (3, 5, 7 e 9) | só se mudar a granularidade do zoom |
+| `uf_lookup.parquet` | qual UF contém cada hexágono | nunca (gerado uma vez) |
+| `hex_rXX.parquet` | atributos de cada hexágono, todos os anos numa coluna `year` | a cada nova RAIS ou nova variável |
+
+A ideia central é **separar a forma dos números**. Um hexágono não muda
+de lugar de um ano para outro, então a geometria é gerada uma vez só. Os
+atributos ficam num parquet por resolução, e trocar de ano numa consulta vira
+um `WHERE year = ...`.
+
+São quatro resoluções (3, 5, 7 e 9): de células grandes, para o país
+inteiro, até células de poucos quarteirões dentro das cidades.
+
+### 2. Censura estatística
+
+A regra nasceu de um teste anterior com escolas do Censo Escolar (INEP):
+células H3 com menos de duas escolas eram agregadas a uma resolução mais
+grossa (código em `legado/escolas_por_h3.R`). Na RAIS a ideia virou uma
+barreira mínima de firmas com redistribuição para o vizinho.
+
+![Regra de censura por célula.](fluxograma-censura.png){width=70%}
+
+Uma célula só é publicada se atinge a barreira mínima de firmas. Quando
+não atinge, seus valores são somados ao **vizinho imediato (anel 1) com
+mais empregos**, desde que esse vizinho atinja a barreira. Se nenhum
+vizinho serve, a célula é descartada. Assim o total preservado continua
+alto (no teste do Rio de Janeiro em 2023, resolução 9, cerca de 98,7% das
+firmas) sem expor estabelecimentos isolados.
+<!-- [SUPOSIÇÃO] barreira: os logs de benchmark usam 5 firmas; os arquivos de saída se chamam *_cens4. Confirme o valor publicado. -->
+
+## Resultado: censura 54 vezes mais rápida
+
+A primeira versão da censura percorria, para cada célula abaixo da
+barreira, a tabela inteira em busca dos vizinhos, em paralelo com
+`furrr`. A versão nova resolve tudo com dois *joins* (valores por
+hexágono e lista de arestas centro → vizinho), com custo proporcional ao
+número de arestas e sem paralelismo.
+
+![Tempo médio da censura por resolução, dados de teste do RJ, 2023 (5 repetições). Fonte: `dados/otimizacao/comparacao_censura.csv`.](tempo-censura.png)
+
+Somando todas as resoluções e os dois anos testados (2013 e 2023), a
+censura caiu de **215 s para 4 s**, um ganho de cerca de **54 vezes**. Na
+execução completa do teste, a censura respondia por 95% do tempo do
+pipeline.
+<!-- [SUPOSIÇÃO] o CV fala em otimização "acima de 30x"; aqui usei o número medido no benchmark (54x, só a etapa de censura). Ajuste o texto se o número do CV se referir ao pipeline inteiro. -->
+
+A reescrita também corrigiu um erro de contagem. Hexágonos grandes que
+cruzam limites de município apareciam uma vez por município, e a junção
+com os vizinhos multiplicava essas linhas. Nas resoluções mais grossas a
+versão original contava muito mais firmas do que existiam:
+
+![Firmas a mais na versão original em relação à vetorizada, RJ, 2023. O erro some a partir da resolução 6.](dupla-contagem.png)
+
+Nas resoluções mais finas (7 a 9) as duas versões
+dão o mesmo total, o que serviu de validação da versão nova.
+<!-- [SUPOSIÇÃO] leitura feita a partir de dados/otimizacao/hexagonos_duplicados_many_to_many.csv e da coluna dif_F001_pct; confirme que essa é a explicação da diferença. -->
+
+## O que este projeto mostra
+
+- Engenharia de dados em R com `targets`, `arrow`, `h3jsr` e `sf`.
+- Proteção de dados sigilosos com regra de censura espacial.
+- Otimização com medição: benchmark, comparação contra a versão antiga e
+  checagem dos totais.
+- Saídas leves em Parquet e PMTiles, prontas para visualização web.
+
+## Limitações
+
+- A escolha da resolução muda o retrato (problema da unidade de área
+  modificável). O pipeline contorna isso gerando várias resoluções, mas não
+  elimina o problema.
+- Células censuradas e somadas ao vizinho deslocam um pouco a
+  localização dos empregos. Por isso a soma dos hexágonos de uma área
+  pode diferir dos totais oficiais.
+- A geolocalização dos estabelecimentos depende da qualidade do endereço
+  na RAIS; células sem endereço válido ficam de fora.
+- Os números de desempenho vêm de um recorte de teste do RJ, não do
+  Brasil inteiro.

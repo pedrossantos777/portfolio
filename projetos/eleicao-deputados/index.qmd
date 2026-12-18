@@ -1,0 +1,35 @@
+---
+title: "Quem se elege deputado? Um modelo preditivo"
+description: "Seguidores, receita de campanha e votação histórica explicam o sucesso eleitoral?"
+date: 2026-12-18
+categories: [Ciência de dados]
+---
+
+**Código:** [github.com/pedrossantos777](https://github.com/pedrossantos777) <!-- SUPOSIÇÃO: repositório próprio deste projeto ainda não existe; troque pelo link do repo quando publicar -->
+
+## Pergunta
+
+Quais fatores preveem a eleição de um candidato a deputado federal?
+
+## Dados
+
+Candidaturas, receitas e resultados do [TSE](https://dadosabertos.tse.jus.br/)
+(eleições de 2018 e 2022), com partido e UF.
+
+## Método
+
+Classificação (ex.: regressão logística e gradient boosting), validação
+por eleição: treina em 2018 e testa em 2022.
+
+## Resultado
+
+```{r}
+#| echo: false
+#| fig-cap: "Placeholder: troque pela importância das variáveis ou curva ROC."
+barplot(c(Receita = .42, Votação_anterior = .31, Seguidores = .15, Partido = .12),
+        horiz = TRUE, las = 1, col = "steelblue", border = NA)
+```
+
+## Limitações
+
+Associação, não causalidade; seguidores medidos em um só momento.

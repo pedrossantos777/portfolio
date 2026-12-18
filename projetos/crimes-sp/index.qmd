@@ -1,0 +1,146 @@
+---
+title: "Onde o crime se concentra em São Paulo e no Rio: geocodificação, H3 e LISA"
+description: "Boletins da SSP-SP e do ISP-RJ agregados em hexágonos H3 e testados para agrupamento espacial: nas duas capitais, cerca de 20% dos hexágonos concentram entre metade e dois terços das ocorrências."
+date: 2026-12-18
+categories: [Econometria espacial]
+image: figuras/lisa_todas_capital_r8.png
+---
+
+**Código e dados:** [github.com/pedrossantos777/brazilian-crime-story](https://github.com/pedrossantos777/brazilian-crime-story) (bases geocodificadas e grades H3 na aba *Releases*)
+
+## Pergunta
+
+Os crimes registrados em São Paulo e no Rio de Janeiro se distribuem de forma
+aleatória no território, ou formam aglomerados estáveis? Responder isso exige antes
+resolver um problema prático: as duas bases chegam com cobertura espacial
+incompleta, e cada uma pede uma solução diferente.
+
+## Dados
+
+- **Boletins de ocorrência da SSP-SP**, janeiro a agosto de 2026: 732.808 registros
+  no estado, 296.566 deles na capital.
+- **Base de casos e vítimas do ISP-RJ**, abril a junho de 2026: 250.986 casos no
+  estado, localizados apenas por uma grade oficial de células de 200 m.
+- **Série mensal por delegacia do ISP-RJ** com a população estimada do IBGE
+  (SIDRA, tabela 6579), preparada para taxas por habitante (ver `docs/PROCESSOS.md`).
+  Ela ainda não entra nos mapas.
+- **CNEFE (IBGE)**, via pacote `geobr`/`geocodebr`, para geocodificar endereços.
+- **Limites municipais e áreas de ponderação do Censo 2022** (`geobr`), usados como
+  aproximação de bairros na capital.
+
+## Método: São Paulo
+
+### 1. Geocodificação sem descartar nenhum registro
+
+22,8% da base saiu da SSP sem coordenada utilizável, por três motivos diferentes,
+e cada um recebeu um tratamento próprio:
+
+| Situação | Registros | Tratamento |
+|---|---:|---|
+| Coordenada válida | 566.028 | Mantida. 144 tinham o ponto decimal faltando (`-235286`) e foram corrigidas |
+| Endereço sem coordenada | 39.740 | Geocodificadas com `geocodebr`, que roda localmente sobre o CNEFE: nenhum endereço sai da máquina |
+| Endereço sob sigilo legal | 127.040 | Aproximadas pelo **medoide** dos pontos válidos da mesma circunscrição de delegacia |
+
+O medoide é um ponto real já observado, e não o centro do bairro, para não criar um
+endereço plausível que ajude a identificar a vítima. Cada registro guarda a origem
+(`fonte_geo`) e a precisão (`precisao_geo`) da sua coordenada, para que uma
+aproximação nunca seja lida como ponto exato.
+
+![Origem e precisão da coordenada final de cada boletim.](figuras/geocodificacao_precisao.png){#fig-geo}
+
+### 2. Agregação em hexágonos H3 com redistribuição fracionada
+
+As ocorrências foram agregadas em grades H3 nas resoluções 4, 6, 8 e 9 (de cerca de
+1.770 km² a 0,11 km² por hexágono). O problema: todos os registros sigilosos de uma
+circunscrição compartilham o mesmo medoide. Contados diretamente, eles criariam um
+pico artificial num único hexágono e zero nos vizinhos.
+
+A solução foi **redistribuir fracionadamente** cada ocorrência sem ponto confiável
+entre os hexágonos onde a mesma unidade (circunscrição, bairro ou município) já tem
+ocorrências bem localizadas, na proporção do padrão observado ali. O total por
+unidade é preservado: a soma dos hexágonos dá exatamente 732.808 nas quatro
+resoluções.
+
+![Furtos e roubos de celular por hexágono H3 (resolução 8) na capital, a partir da base de celulares subtraídos da SSP-SP.](figuras/celulares_capital_r8.png){#fig-cel}
+
+### 3. Autocorrelação espacial: I de Moran global e LISA
+
+Na resolução 8 (cerca de 0,74 km² por hexágono), recortada para a capital, calculei
+o I de Moran sobre o log das ocorrências, com matriz de contiguidade *Queen*
+padronizada nas linhas, e o I de Moran local (LISA) para classificar cada hexágono.
+
+## Resultado: São Paulo
+
+| Indicador (todas as ocorrências, capital, H3 res. 8) | Valor |
+|---|---:|
+| Hexágonos analisados | 1.635 |
+| I de Moran global | **0,74** (p < 0,001, 9.999 permutações) |
+| Hexágonos Alto-Alto (p ≤ 0,05) | 323 (19,8%) |
+| Hexágonos Baixo-Baixo (p ≤ 0,05) | 222 |
+| Parcela das ocorrências nos hexágonos Alto-Alto | **50,0%** |
+
+![Clusters LISA para o total de ocorrências na capital.](figuras/lisa_todas_capital_r8.png){#fig-lisa}
+
+A dependência espacial é forte: um hexágono com muitas ocorrências tende a ter
+vizinhos com muitas ocorrências. Um quinto dos hexágonos da capital, formando um
+núcleo contínuo no centro que se estende para leste, mais dois aglomerados menores a
+sudoeste e no extremo leste, concentra metade de todos os registros. Os aglomerados
+Baixo-Baixo ficam no extremo sul e nas bordas norte, áreas menos densas.
+
+O padrão muda com o tipo de crime. O furto de veículo, por exemplo, forma um
+corredor que segue para o leste em vez de se concentrar no centro:
+
+![Clusters LISA para furto de veículo na capital (H3 resolução 8).](figuras/lisa_furto_veiculo_capital_r8.png){#fig-veic}
+
+## Rio de Janeiro: outra base, outra solução
+
+No RJ o problema é o oposto do paulista. A base do ISP não traz endereço nem
+coordenada, só o código de uma **célula de 200 m**, e apenas 51.512 dos 250.986
+casos (20,5%) têm essa célula preenchida. Não há como geocodificar os outros 79,5%,
+então a análise usa só os casos localizados e diz isso claramente.
+
+O pipeline em R reduz cada célula ao seu centroide, indexa o centroide em
+hexágonos H3 (resoluções 7, 8 e 9) e conta **casos distintos**. Um mesmo caso
+aparece em várias linhas quando envolve mais de um crime, e a deduplicação evita
+contá-lo duas vezes. Uma checagem confirma que a soma dos hexágonos bate com os
+51.512 casos em todas as resoluções. A leitura do CSV também precisou de cuidado:
+cerca de 11 registros com aspas não escapadas faziam os leitores padrão engolirem o
+resto do arquivo num único campo.
+
+![Roubos e furtos por hexágono H3 (resolução 8) na cidade do Rio, abril a junho de 2026.](figuras/rj_roubo_furto_r8.png){#fig-rj-hex}
+
+Com a mesma especificação usada em São Paulo (log das contagens, contiguidade
+*Queen*, resolução 8), aplicada a roubos e furtos na capital:
+
+| Indicador | São Paulo (todas as ocorrências) | Rio de Janeiro (roubos e furtos) |
+|---|---:|---:|
+| Período | jan–ago/2026 | abr–jun/2026 |
+| Hexágonos analisados | 1.635 | 994 |
+| I de Moran global | 0,74 | 0,62 |
+| Hexágonos Alto-Alto | 19,8% | 21,1% |
+| Ocorrências nos Alto-Alto | 50,0% | 66,1% |
+
+![Clusters LISA de roubos e furtos na cidade do Rio.](figuras/rj_lisa_roubo_furto_r8.png){#fig-rj-lisa}
+
+No Rio, a concentração é ainda mais forte. Um quinto dos hexágonos reúne dois
+terços dos roubos e furtos localizados, num corredor contínuo que vai do Centro e
+da Zona Sul (Copacabana, Botafogo, Ipanema) à Tijuca e à Zona Norte (Madureira,
+Bonsucesso). Os aglomerados Baixo-Baixo ficam na Zona Oeste.
+
+## Limitações
+
+- **Contagem, não taxa.** Os hexágonos medem volume de boletins, sem dividir por
+  população ou fluxo de pessoas. O centro concentra ocorrências também porque
+  concentra circulação.
+- **Registro, não crime.** A base reflete o que chega à polícia, e a subnotificação
+  varia por tipo de crime e por região.
+- **Aproximações.** 17,3% das coordenadas vêm do medoide da circunscrição. A
+  redistribuição preserva os totais, mas o padrão fino dentro de cada circunscrição
+  é estimado, não observado. Esses registros nunca devem ser plotados como pontos.
+- **Unidade de área.** Os resultados dependem da resolução H3 escolhida (problema
+  da unidade de área modificável).
+- **Cobertura no RJ.** Só 20,5% dos casos do ISP têm localização. Se a chance de
+  ter a célula preenchida variar por região ou tipo de crime, o mapa do Rio herda
+  esse viés. Por isso a comparação entre as duas cidades é sobre o padrão espacial,
+  não sobre volumes.
+- **Ilhas.** 82 hexágonos em SP e 36 no RJ atribuídos às capitais ficaram sem vizinhos e foram excluídos do cálculo. Em SP, a maioria vem de erro de geocodificação fora do município.

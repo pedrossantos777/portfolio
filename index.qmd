@@ -1,0 +1,13 @@
+---
+title: "Pedro Santos"
+toc: false
+---
+
+Cientista de dados e pesquisa. Trabalho com ciência de dados,
+avaliação de políticas públicas e econometria espacial, principalmente em R.
+
+- **Ciência de dados:** modelos preditivos com dados eleitorais e de pesquisa.
+- **Avaliação de políticas públicas:** desenho, indicadores e análise de impacto.
+- **Econometria espacial:** grades H3, agregação e dependência espacial.
+
+[Ver projetos](projetos.qmd){.btn .btn-primary} [Sobre / CV](about.qmd){.btn .btn-outline-secondary}

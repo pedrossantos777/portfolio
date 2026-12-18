@@ -1,0 +1,39 @@
+project:
+  type: website
+  resources:
+    - cv.pdf
+
+lang: pt
+
+website:
+  title: "Pedro Santos · Dados e Políticas Públicas"
+  site-url: https://pedrossantos777.github.io/portfolio/   # SUPOSIÇÃO: repositório chamado "portfolio"
+  repo-url: https://github.com/pedrossantos777/portfolio
+  navbar:
+    left:
+      - href: index.qmd
+        text: Início
+      - href: projetos.qmd
+        text: Projetos
+      - href: experiencia.qmd
+        text: Experiência e publicações
+      - href: about.qmd
+        text: Sobre / CV
+    right:
+      - icon: github
+        href: https://github.com/pedrossantos777
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/pedro-santos-b84a9a145
+        aria-label: LinkedIn
+      - icon: file-earmark-pdf
+        href: cv.pdf
+        aria-label: CV em PDF
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+execute:
+  freeze: auto   # o CI usa os resultados salvos em _freeze/ quando existirem

@@ -1,0 +1,100 @@
+---
+title: "Reformas do BPC e judicialização: impacto causal com séries temporais bayesianas"
+description: "Seis marcos legais, 216 modelos BSTS (CausalImpact) e o que eles dizem, e não dizem, sobre indeferimentos e concessões do BPC/LOAS."
+date: 2026-12-18
+categories: [Avaliação de políticas públicas]
+image: figuras/b88_adm_SP_2024.png
+---
+
+**Artigo:** *Avaliação do Impacto Causal das Reformas Administrativas na Concessão e Judicialização do BPC: Séries Temporais Estruturais Bayesianas (BSTS)*. Enajus, Encontro de Administração da Justiça. <!-- SUPOSIÇÃO: confirmar ano e link do artigo no Enajus. -->
+
+**Código:** [github.com/pedrossantos777](https://github.com/pedrossantos777) · R com `CausalImpact`, `tidyverse` e `zoo`. <!-- SUPOSIÇÃO: repositório próprio deste projeto ainda não existe; troque pelo link do repo quando publicar -->
+
+## Pergunta
+
+O Benefício de Prestação Continuada (BPC/LOAS) paga um salário mínimo por mês a pessoas com deficiência e a idosos de baixa renda. Nas últimas duas décadas as regras de acesso mudaram várias vezes, e uma parte grande das concessões passou a vir da Justiça, não do INSS.
+
+A pergunta do trabalho: **cada marco legal mudou o número de pedidos negados, de benefícios concedidos pelo INSS e de benefícios concedidos por via judicial?** E, se mudou, em quanto em relação ao que teria acontecido sem a mudança?
+
+## Dados
+
+- Série mensal por UF, de nov/2004 a nov/2025, separada por espécie de benefício: **B87** (pessoa com deficiência) e **B88** (pessoa idosa).
+- Fonte: dados abertos do INSS, consolidados em uma base de séries temporais com motivos de indeferimento, concessões administrativas e judiciais, e valores. <!-- SUPOSIÇÃO: confirmar o nome exato da base de origem. -->
+- Três UFs com perfis diferentes: **São Paulo** (maior volume), **Mato Grosso do Sul** e **Roraima** (menor volume).
+- Seis indicadores: indeferimentos, concessões administrativas (quantidade e valor), concessões judiciais (quantidade e valor) e valor requerido.
+
+### Marcos legais avaliados
+
+| Marco | Data de corte | O que mudou |
+|---|---|---|
+| Decreto nº 6.214 | set/2007 | Novo regulamento do BPC |
+| Lei nº 13.146 (Lei Brasileira de Inclusão) | jul/2015 | Novo conceito de deficiência |
+| Decreto nº 8.805 + Portaria 2 | jul/2016 | Inscrição no CadÚnico passa a ser exigida |
+| INSS Digital | nov/2019 | Pedido e análise passam a ser digitais |
+| Lei nº 13.982 | abr/2020 | Mudanças no critério de renda, no início da pandemia |
+| Lei nº 15.077 | dez/2024 | Novas regras de concessão e revisão |
+
+<!-- SUPOSIÇÃO: a coluna "O que mudou" é um resumo de cada norma escrito sem consultar o artigo. Revisar a redação. -->
+
+## Método
+
+Para cada combinação de indicador × espécie × UF × marco, ajustei um modelo de **séries temporais estruturais bayesianas (BSTS)** com o pacote `CausalImpact`. Ao todo são **216 modelos** (6 indicadores × 2 espécies × 3 UFs × 6 marcos).
+
+1. O modelo aprende a dinâmica da série antes do marco (modelo de nível local, sem covariáveis).
+2. Projeta essa dinâmica para depois do marco. Essa projeção é o **contrafactual**: o que se esperaria sem a mudança.
+3. O efeito é a diferença entre o observado e o contrafactual, com intervalo de credibilidade de 95% e a probabilidade posterior de haver efeito.
+
+Um pipeline em R percorre UFs e marcos, salva o gráfico e o resumo de cada modelo e junta tudo em um relatório em LaTeX.
+
+## Resultados
+
+### Lei nº 15.077/2024: o teste mais limpo
+
+O marco de 2024 tem janela curta (dez/2024 a nov/2025), então quase não se mistura com outras mudanças. É o resultado que mais se aproxima de um efeito isolado.
+
+Efeito relativo médio no período pós-marco. **Negrito** indica probabilidade posterior de efeito acima de 95%.
+
+| Indicador | Espécie | SP | MS | RR |
+|---|---|---|---|---|
+| Indeferimentos | B87 (deficiência) | −6% | 0% | −11% |
+| Indeferimentos | B88 (idoso) | **−29%** | −9% | +16% |
+| Concessões administrativas | B87 (deficiência) | **−21%** | **+54%** | **+123%** |
+| Concessões administrativas | B88 (idoso) | **−35%** | **−24%** | **−40%** |
+| Concessões judiciais | B87 (deficiência) | **+16%** | **+17%** | +9% |
+| Concessões judiciais | B88 (idoso) | −4% | +8% | ‡ |
+
+‡ Em Roraima a série de concessões judiciais para idosos tem cerca de 17 casos por mês, e o efeito relativo estimado (+1.252%) é instável. Ele fica fora da leitura.
+
+O que se lê na tabela:
+
+- **Concessões administrativas para idosos caíram nas três UFs**, entre 24% e 40% abaixo do contrafactual.
+- **Concessões judiciais para pessoas com deficiência subiram** em SP e MS, cerca de 16% acima do esperado. Em SP isso equivale a cerca de 200 benefícios judiciais a mais por mês, ou 2,2 mil no acumulado do período.
+- Os indeferimentos não mudaram de forma clara, exceto para idosos em SP.
+
+::: {.callout-warning}
+## Atenção ao fim da série
+No gráfico abaixo, as concessões administrativas caem para perto de zero nos últimos meses de 2025. Isso pode ser atraso no registro dos dados mais recentes, e não efeito da lei. Se for atraso, parte da queda estimada para 2024 é artefato. <!-- SUPOSIÇÃO: checar com uma extração mais recente da base. -->
+:::
+
+![Concessões administrativas, B88 (idoso), São Paulo, marco de dez/2024. Em cima: série observada (preto) e contrafactual (azul). No meio: efeito mês a mês. Embaixo: efeito acumulado.](figuras/b88_adm_SP_2024.png){#fig-adm-2024}
+
+![Concessões judiciais, B87 (deficiência), São Paulo, marco de dez/2024.](figuras/b87_judicial_SP_2024.png){#fig-jud-2024}
+
+### Marcos de 2007 a 2020: efeitos grandes, mas difíceis de atribuir
+
+Nos cinco marcos anteriores, a maioria dos 180 modelos aponta efeito positivo com probabilidade acima de 99%. Indeferimentos B87, por exemplo, ficam de 43% a 238% acima do contrafactual, conforme a UF e o marco.
+
+Esses números **não devem ser lidos como o efeito de cada lei**. A janela pós-marco vai até 2025 (até 18 anos), e nela cabem todos os marcos seguintes, a pandemia e o salto das concessões judiciais em 2024. O gráfico abaixo mostra o problema: o efeito acumulado da Lei Brasileira de Inclusão (2015) sobre as concessões judiciais fica negativo até 2023 e só vira positivo com o salto de 2024. O "+27%" estimado vem quase todo de um período nove anos depois da lei.
+
+![Concessões judiciais, B87 (deficiência), São Paulo, marco de jul/2015. O efeito acumulado positivo vem do salto de 2024, não dos anos logo após a lei.](figuras/b87_judicial_SP_2015.png){#fig-jud-2015}
+
+O que dá para afirmar: a partir de 2023/2024 as concessões judiciais do BPC para pessoas com deficiência em SP sobem muito acima da tendência histórica, e esse movimento domina qualquer comparação de longo prazo.
+
+## Limitações
+
+- **Modelo univariado.** O contrafactual vem só da própria série, sem séries de controle (outras UFs ou benefícios não afetados). Qualquer choque no pós-período entra como "efeito" do marco.
+- **Janelas longas e sobrepostas.** Os marcos de 2007 a 2020 compartilham boa parte do pós-período, então seus efeitos não se separam.
+- **Valores monetários.** Os indicadores de valor mostram efeitos acima de 1.000% em MS e RR, o que sugere série nominal sem correção pela inflação ou mudança de registro no início da série. Por isso eles ficam fora das conclusões. <!-- SUPOSIÇÃO: confirmar se os valores estão deflacionados. -->
+- **Três UFs.** Os resultados valem para SP, MS e RR e não devem ser generalizados para o país.
+
+**Próximos passos:** usar UFs ou espécies não afetadas como covariáveis, limitar a janela pós-marco a 12 ou 24 meses e deflacionar as séries de valor.

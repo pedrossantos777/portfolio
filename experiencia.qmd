@@ -1,0 +1,56 @@
+---
+title: "Experiência e publicações"
+toc: true
+---
+
+## Experiência
+
+### Assistente de pesquisa em ciência de dados e políticas públicas · Ipea
+*2026 – atual*
+
+- Pipeline de microdados da RAIS em R com `targets`, da limpeza à geolocalização.
+- Mapas interativos com microdados da RAIS na web, em HTML e R (`mapgl`).
+  Veja o projeto [RAIS em hexágonos H3](projetos/mapa-rais-h3/index.qmd).
+- Algoritmo que deixou o processamento dos dados **mais de 30 vezes mais rápido**.
+- Clusters espaciais com I de Moran global e local.
+- Cruzamento de microdados de mercado de trabalho da RAIS, do IBGE e do IpeaData-lab.
+- Manipulação de microdados sensíveis e aplicação de métodos amostrais e estatísticos.
+- Produção de working papers, textos para discussão e artigos científicos.
+
+### Analista de dados · Instituto de Pesquisa Ideia
+*2026*
+
+- Regressão logística para prever resultados de eleições e análise de cluster para identificar perfis.
+- Processamento de microdados amostrais em R e mapas interativos em Shiny que
+  facilitaram a leitura de mais de 70 variáveis de pesquisa.
+- Elaboração de questionários, acompanhamento de pesquisas quantitativas e de grupos focais.
+- Textos técnicos, materiais informativos e apresentações de resultados.
+
+### Pesquisador associado em meio ambiente · Instituto Aruanã
+*2024 – 2025*
+
+- Coleta e produção de dados sobre bioeconomia e cadeias produtivas na Amazônia.
+- Textos técnicos e relatórios com os resultados das coletas.
+- Participação em seminários e palestras sobre bioeconomia e meio ambiente.
+
+### Assessor parlamentar · Câmara Legislativa do Distrito Federal (CLDF)
+*2022 – 2023*
+
+- Leitura e acompanhamento do DODF e das votações em plenário.
+
+## Publicações
+
+**Avaliação do impacto causal das reformas administrativas na concessão e
+judicialização do BPC: séries temporais estruturais bayesianas (BSTS).**
+*Enajus – Encontro de Administração da Justiça.*
+<!-- SUPOSIÇÃO: ano, coautores e link do artigo não estão no CV; complete aqui -->
+Veja o projeto [Por que o BPC vai parar na Justiça?](projetos/judicializacao-bpc/index.qmd).
+
+## Projetos de código aberto
+
+- [Onde o crime se concentra em São Paulo](projetos/crimes-sp/index.qmd):
+  ocorrências criminais geocodificadas e redistribuídas em grades H3, com LISA e mapas interativos
+  ([código](https://github.com/pedrossantos777/brazilian-crime-story)).
+- [RAIS em hexágonos H3](projetos/mapa-rais-h3/index.qmd):
+  pipeline da RAIS 2013–2023 numa grade H3, com censura estatística
+  cerca de 54 vezes mais rápida.

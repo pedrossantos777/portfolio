@@ -1,0 +1,42 @@
+---
+title: "Pedro Santos"
+subtitle: "Ciência de Dados · Políticas Públicas · Econometria"
+toc: false
+about:
+  template: trestles
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/pedrossantos777
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/pedro-santos-b84a9a145
+    - icon: file-earmark-pdf
+      text: CV (PDF)
+      href: cv.pdf
+---
+
+Cientista de dados e analista de políticas públicas. Atuo principalmente com
+microdados públicos e aplicações em econometria espacial e economia urbana.
+
+Hoje sou assistente de pesquisa no **Ipea**, em Brasília, onde monto pipelines
+reprodutíveis com microdados da RAIS em R (`targets`), geolocalizo os dados em
+grades H3 e publico mapas interativos na web.
+
+## Formação
+
+- **Ciência de Dados**, IESB (2025 – em andamento)
+- **Ciência Política**, Universidade de Brasília (UnB)
+
+## Ferramentas e métodos
+
+- **Linguagens e ferramentas:** R (tidyverse, sf, h3jsr), Python, SQL, BigQuery, Quarto, LaTeX, Git e GitHub
+- **Econometria espacial:** I de Moran global e local (LISA), grades H3
+- **Inferência causal:** diferenças em diferenças, séries temporais estruturais bayesianas (BSTS)
+- **Modelagem:** regressão e classificação, clusterização, séries temporais
+
+## Idiomas
+
+Inglês avançado · Espanhol intermediário · Francês básico
+
+[Ver experiência e publicações](experiencia.qmd){.btn .btn-outline-primary}

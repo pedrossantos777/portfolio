@@ -1,0 +1,40 @@
+---
+# Copie esta pasta para projetos/<nome-do-projeto>/index.qmd e preencha.
+# Arquivos que começam com _ não entram no site.
+title: "Título do projeto"
+description: "Uma frase com a pergunta e o achado principal."
+date: 2026-12-18
+categories: [Ciência de dados]   # ou: Avaliação de políticas públicas, Econometria espacial
+image: thumb.png                 # imagem do card na listagem (opcional)
+---
+
+**Código:** [github.com/pedrossantos777/REPO](https://github.com/pedrossantos777/REPO)
+
+## Pergunta
+
+Qual problema este projeto responde e por que importa (2 ou 3 linhas).
+
+## Dados
+
+Fonte pública, período, unidade de análise e link (TSE, INEP, IBGE...).
+
+## Método
+
+O que foi feito, em poucas linhas. Detalhes ficam no repositório.
+
+## Resultado
+
+```{r}
+#| label: fig-resultado
+#| fig-cap: "Substitua pelo gráfico principal."
+#| echo: false
+set.seed(1)
+x <- rnorm(200)
+hist(x, main = "", xlab = "Variável", col = "steelblue", border = "white")
+```
+
+Uma ou duas frases sobre o que o gráfico mostra.
+
+## Limitações
+
+O que o leitor deve ter em mente (viés, cobertura, causalidade).
